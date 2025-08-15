@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shanks</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #fffbe6);
+        overflow-x: hidden;
+        text-align: center;
+    }
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+        margin-top: 20px;
+        background: linear-gradient(90deg, #ff4d6d, #ffcc00, #00c2ff, #4dff88, #ff944d);
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    p.wish {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 15px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.6);
+        font-weight: bold;
+        background-image: linear-gradient(90deg, #ff4d6d, #ffcc00, #00c2ff, #4dff88, #ff944d);
+        -webkit-background-clip: text;
+        color: transparent;
+        background-size: 300% 300%;
+        animation: glitter 5s linear infinite;
+    }
+    @keyframes glitter {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Cake */
+    .cake {
+        margin: 40px auto;
+        width: 200px;
+        position: relative;
+    }
+    .layer {
+        border-radius: 50% / 15%;
+        position: relative;
+        margin: 0 auto;
+        box-shadow: inset 0 -10px 0 rgba(0,0,0,0.1);
+    }
+    .layer.big {
+        width: 200px; height: 80px;
+        background: #ffb347;
+    }
+    .layer.mid {
+        width: 150px; height: 70px;
+        background: #ffcccb;
+        top: -20px;
+    }
+    .layer.small {
+        width: 100px; height: 60px;
+        background: #fff;
+        top: -35px;
+    }
+    .icing {
+        position: absolute;
+        width: 100%;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        top: 0;
+    }
+    .icing::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 15px;
+        background: white;
+        border-radius: 50%;
+        top: 10px;
+        clip-path: polygon(0 0, 100% 0, 100% 60%, 90% 100%, 70% 70%, 50% 100%, 30% 70%, 10% 100%, 0 60%);
+    }
+
+    /* Candles */
+    .candle {
+        width: 10px;
+        height: 35px;
+        background: repeating-linear-gradient(45deg, #ff4d6d, #ff4d6d 5px, white 5px, white 10px);
+        position: absolute;
+        top: -35px;
+    }
+    .flame {
+        width: 12px;
+        height: 12px;
+        background: radial-gradient(circle, yellow 0%, orange 70%);
+        border-radius: 50%;
+        position: absolute;
+        top: -12px;
+        left: -1px;
+        animation: flicker 0.2s infinite;
+    }
+    @keyframes flicker {
+        0% { transform: scale(1) rotate(0deg); }
+        50% { transform: scale(1.1) rotate(5deg); }
+        100% { transform: scale(1) rotate(-5deg); }
+    }
+
+    /* Balloons */
+    .balloon {
+        width: 40px;
+        height: 50px;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        position: absolute;
+        animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(100vh); }
+        100% { transform: translateY(-150px); }
+    }
+
+    canvas#confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<h1>Happy Birthday Shanks 🎉</h1>
+
+<div class="cake">
+    <div class="layer small"><div class="icing">
+        <div class="icing"></div>
+        <div class="candle" style="left:15px;"><div class="flame"></div></div>
+        <div class="candle" style="left:45px;"><div class="flame"></div></div>
+        <div class="candle" style="left:75px;"><div class="flame"></div></div>
+    </div></div>
+    <div class="layer mid"><div class="icing"></div></div>
+    <div class="layer big">
+        
+    </div>
+</div>
+
+<p class="wish">
+    Wishing you a day as sweet as this cake and as bright as the balloons above you, Shanks!  
+    May every moment of this year bring you happiness, laughter, and dreams come true.  
+    Here's to more adventures, unforgettable memories, and endless joy. 🥳
+</p>
+
+<p class="wish">
+    ဆံပင်ညှတ်ပြီးရင်စော်ကြည်ဘဲကြီးဖြစ်ပြီး ကောင်မလေး‌ေတွ၀ိုင်းနေပါစေ
+</p>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+let pieces = [];
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+function launchConfetti(count = 150) {
+    const colors = ["#ff4d6d", "#ffcc00", "#00c2ff", "#4dff88", "#ff944d"];
+    for (let i = 0; i < count; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speed: Math.random() * 3 + 2,
+            angle: Math.random() * 360
+        });
+    }
+}
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+        p.y += p.speed;
+        p.angle += 5;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+    });
+    pieces = pieces.filter(p => p.y < canvas.height + 20);
+    requestAnimationFrame(animateConfetti);
+}
+setInterval(() => launchConfetti(20), 300);
+animateConfetti();
+
+// Balloons
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.style.left = Math.random() * window.innerWidth + "px";
+    balloon.style.background = ["#ff4d6d","#ffcc00","#00c2ff","#4dff88","#ff944d"][Math.floor(Math.random()*5)];
+    balloon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 7000);
+}
+setInterval(createBalloon, 800);
+</script>
+
+</body>
+</html>
